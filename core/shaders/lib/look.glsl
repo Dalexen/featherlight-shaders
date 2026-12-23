@@ -1,0 +1,17 @@
+// The palette of a pack. Each file in packs/ overrides some of these lines.
+#define LOOK_SUN_HIGH vec3(1.0, 0.92, 0.80)
+#define LOOK_SUN_LOW vec3(1.0, 0.36, 0.10)
+#define LOOK_SUN_POWER 3.6
+#define LOOK_MOON vec3(0.104, 0.156, 0.273)
+#define LOOK_ZENITH vec3(0.075, 0.215, 0.60)
+#define LOOK_HORIZON vec3(0.40, 0.66, 1.02)
+#define LOOK_DUSK vec3(0.80, 0.42, 0.25)
+#define LOOK_GLOW vec3(1.7, 0.61, 0.136)
+#define LOOK_NIGHT_ZENITH vec3(0.0035, 0.0065, 0.017)
+#define LOOK_NIGHT_HORIZON vec3(0.010, 0.018, 0.042)
+#define LOOK_AMBIENT vec3(1.0, 1.0, 1.0)
+#define LOOK_WATER_ABSORB vec3(0.34, 0.105, 0.075)
+#define LOOK_WATER_SCATTER vec3(0.012, 0.085, 0.105)
+#define LOOK_TORCH vec3(1.0, 0.50, 0.19)
+#define LOOK_SHADOW_TINT vec3(0.0, 0.0, 0.0)
+#define LOOK_LIGHT_TINT vec3(0.0, 0.0, 0.0)

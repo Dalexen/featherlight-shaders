@@ -1,4 +1,0 @@
-#version 330 compatibility
-#define END
-#define VSH
-#include "/program/gbuffers_translucent.glsl"

@@ -1,0 +1,57 @@
+{
+  "name": "Nightglass",
+  "order": 6,
+  "tagline": "For the hours after dark",
+  "about": "Bright moonlight, a sky full of stars, slow green auroras and lamps that truly glow. Nights you will not want to sleep through.",
+  "options": {
+    "AURORA": true,
+    "NIGHT_BRIGHTNESS": 2.0,
+    "BLOCKLIGHT_STRENGTH": 1.25,
+    "BLOOM_STRENGTH": 1.5,
+    "CLOUD_COVER": 0.1,
+    "SATURATION": 1.15,
+    "GROUND_MIST": 0.3
+  },
+  "look": {
+    "LOOK_MOON": [
+      0.135,
+      0.215,
+      0.4
+    ],
+    "LOOK_NIGHT_ZENITH": [
+      0.0045,
+      0.0085,
+      0.026
+    ],
+    "LOOK_NIGHT_HORIZON": [
+      0.013,
+      0.027,
+      0.062
+    ],
+    "LOOK_ZENITH": [
+      0.065,
+      0.18,
+      0.54
+    ],
+    "LOOK_HORIZON": [
+      0.38,
+      0.58,
+      0.94
+    ],
+    "LOOK_DUSK": [
+      0.62,
+      0.32,
+      0.46
+    ],
+    "LOOK_GLOW": [
+      1.6,
+      0.5,
+      0.38
+    ],
+    "LOOK_TORCH": [
+      1.0,
+      0.46,
+      0.14
+    ]
+  }
+}

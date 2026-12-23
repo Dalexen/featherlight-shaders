@@ -1,0 +1,68 @@
+{
+  "name": "Amberfall",
+  "order": 3,
+  "tagline": "Golden hour, all day",
+  "about": "Low honeyed sun, long hazy distances and strong shafts of light through the trees. Sunsets take over the whole sky.",
+  "options": {
+    "VL_STRENGTH": 2.0,
+    "HAZE": 3.0,
+    "GROUND_MIST": 0.3,
+    "CLOUD_COVER": 0.5,
+    "BLOOM_STRENGTH": 1.5,
+    "SATURATION": 1.08,
+    "CONTRAST": 1.05
+  },
+  "look": {
+    "LOOK_SUN_HIGH": [
+      1.0,
+      0.8,
+      0.52
+    ],
+    "LOOK_SUN_LOW": [
+      1.0,
+      0.33,
+      0.07
+    ],
+    "LOOK_SUN_POWER": 3.7,
+    "LOOK_ZENITH": [
+      0.13,
+      0.22,
+      0.44
+    ],
+    "LOOK_HORIZON": [
+      0.88,
+      0.7,
+      0.5
+    ],
+    "LOOK_DUSK": [
+      1.05,
+      0.42,
+      0.15
+    ],
+    "LOOK_GLOW": [
+      2.5,
+      0.8,
+      0.14
+    ],
+    "LOOK_AMBIENT": [
+      1.05,
+      0.95,
+      0.86
+    ],
+    "LOOK_WATER_SCATTER": [
+      0.02,
+      0.066,
+      0.072
+    ],
+    "LOOK_SHADOW_TINT": [
+      0.012,
+      0.003,
+      -0.006
+    ],
+    "LOOK_LIGHT_TINT": [
+      0.02,
+      0.004,
+      -0.03
+    ]
+  }
+}

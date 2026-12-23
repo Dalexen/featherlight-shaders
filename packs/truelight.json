@@ -1,0 +1,45 @@
+{
+  "name": "Truelight",
+  "order": 2,
+  "tagline": "Like a photograph",
+  "about": "Natural colour from a camera-style tone curve, towering clouds and stone you can almost feel. Nothing is pushed, so it reads as a photo.",
+  "options": {
+    "TONEMAP": 1,
+    "DETAIL_STRENGTH": 1.5,
+    "CONTRAST": 1.05,
+    "SATURATION": 1.25,
+    "CLOUD_COVER": 0.5,
+    "GROUND_MIST": 0.15,
+    "HAZE": 1.0,
+    "BLOOM_STRENGTH": 0.75,
+    "NIGHT_BRIGHTNESS": 1.5
+  },
+  "look": {
+    "LOOK_SUN_HIGH": [
+      1.0,
+      0.945,
+      0.86
+    ],
+    "LOOK_SUN_POWER": 4.4,
+    "LOOK_ZENITH": [
+      0.075,
+      0.185,
+      0.46
+    ],
+    "LOOK_HORIZON": [
+      0.46,
+      0.63,
+      0.86
+    ],
+    "LOOK_WATER_SCATTER": [
+      0.014,
+      0.06,
+      0.07
+    ],
+    "LOOK_WATER_ABSORB": [
+      0.4,
+      0.13,
+      0.105
+    ]
+  }
+}

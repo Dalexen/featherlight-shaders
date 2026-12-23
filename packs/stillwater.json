@@ -1,0 +1,43 @@
+{
+  "name": "Stillwater",
+  "order": 4,
+  "tagline": "Warm shallow seas",
+  "about": "Glass-clear turquoise water, dancing caustics and a deep tropical sky. Made for beaches, reefs and boats.",
+  "options": {
+    "WATER_WAVES": 0.75,
+    "WATER_TEXTURE": 0.25,
+    "CLOUD_COVER": 0.4,
+    "SATURATION": 1.15,
+    "GROUND_MIST": 0.0,
+    "HAZE": 0.5,
+    "EXPOSURE": 1.1
+  },
+  "look": {
+    "LOOK_SUN_HIGH": [
+      1.0,
+      0.95,
+      0.84
+    ],
+    "LOOK_SUN_POWER": 3.8,
+    "LOOK_ZENITH": [
+      0.045,
+      0.215,
+      0.68
+    ],
+    "LOOK_HORIZON": [
+      0.33,
+      0.72,
+      1.05
+    ],
+    "LOOK_WATER_ABSORB": [
+      0.3,
+      0.052,
+      0.04
+    ],
+    "LOOK_WATER_SCATTER": [
+      0.006,
+      0.135,
+      0.15
+    ]
+  }
+}

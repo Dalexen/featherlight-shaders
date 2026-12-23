@@ -1,0 +1,60 @@
+{
+  "name": "Mistwood",
+  "order": 5,
+  "tagline": "Quiet, cold mornings",
+  "about": "Mist pools in the valleys under a pale sky, and forests fade into layers of grey and green. Calm, muted and a little lonely.",
+  "options": {
+    "TONEMAP": 1,
+    "GROUND_MIST": 1.5,
+    "HAZE": 2.0,
+    "CLOUD_COVER": 0.7,
+    "SATURATION": 1.08,
+    "CONTRAST": 1.15,
+    "VL_STRENGTH": 1.5,
+    "DETAIL_STRENGTH": 1.5,
+    "NIGHT_BRIGHTNESS": 1.5
+  },
+  "look": {
+    "LOOK_SUN_HIGH": [
+      1.0,
+      0.95,
+      0.88
+    ],
+    "LOOK_SUN_LOW": [
+      1.0,
+      0.62,
+      0.38
+    ],
+    "LOOK_SUN_POWER": 2.8,
+    "LOOK_ZENITH": [
+      0.2,
+      0.29,
+      0.38
+    ],
+    "LOOK_HORIZON": [
+      0.58,
+      0.68,
+      0.74
+    ],
+    "LOOK_DUSK": [
+      0.76,
+      0.58,
+      0.5
+    ],
+    "LOOK_GLOW": [
+      1.1,
+      0.62,
+      0.36
+    ],
+    "LOOK_WATER_SCATTER": [
+      0.02,
+      0.052,
+      0.052
+    ],
+    "LOOK_SHADOW_TINT": [
+      -0.006,
+      0.004,
+      0.008
+    ]
+  }
+}

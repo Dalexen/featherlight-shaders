@@ -1,0 +1,73 @@
+{
+  "name": "Stormfront",
+  "order": 8,
+  "tagline": "Weather is coming",
+  "about": "Heavy skies, cold steel light and hard contrast, with the sun breaking through in shafts. Mountains and oceans look enormous.",
+  "options": {
+    "TONEMAP": 1,
+    "CLOUD_COVER": 0.9,
+    "CONTRAST": 1.2,
+    "SATURATION": 0.9,
+    "VL_STRENGTH": 2.0,
+    "WATER_WAVES": 2.0,
+    "WATER_TEXTURE": 0.5,
+    "HAZE": 2.0,
+    "GROUND_MIST": 0.3,
+    "DETAIL_STRENGTH": 2.0,
+    "EXPOSURE": 0.9,
+    "NIGHT_BRIGHTNESS": 1.5
+  },
+  "look": {
+    "LOOK_SUN_HIGH": [
+      1.0,
+      0.95,
+      0.88
+    ],
+    "LOOK_SUN_LOW": [
+      1.0,
+      0.5,
+      0.24
+    ],
+    "LOOK_SUN_POWER": 2.3,
+    "LOOK_ZENITH": [
+      0.075,
+      0.115,
+      0.19
+    ],
+    "LOOK_HORIZON": [
+      0.3,
+      0.38,
+      0.47
+    ],
+    "LOOK_DUSK": [
+      0.62,
+      0.38,
+      0.3
+    ],
+    "LOOK_GLOW": [
+      1.5,
+      0.62,
+      0.26
+    ],
+    "LOOK_WATER_SCATTER": [
+      0.01,
+      0.04,
+      0.048
+    ],
+    "LOOK_WATER_ABSORB": [
+      0.45,
+      0.18,
+      0.15
+    ],
+    "LOOK_SHADOW_TINT": [
+      -0.006,
+      0.0,
+      0.01
+    ],
+    "LOOK_AMBIENT": [
+      0.62,
+      0.68,
+      0.78
+    ]
+  }
+}

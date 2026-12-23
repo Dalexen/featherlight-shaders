@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Featherlight shaders</title>
+<meta name="description" content="Eight free photoreal shader packs for Minecraft 26.3 with Iris. Soft shadows, bounced light, clear water and thick clouds, with presets for slower computers.">
+<meta property="og:title" content="Featherlight shaders">
+<meta property="og:description" content="Eight free photoreal shader packs for Minecraft and Iris.">
+<meta property="og:image" content="https://featherlight.noahwilliams.cc/img/amberfall-sunset.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://featherlight.noahwilliams.cc/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/amberfall-sunset.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d120e);--ink:light-dark(#2a1710,#fbeee4);--soft:light-dark(#6d5347,#cfb5a5);--dusk:light-dark(#ffe3cb,#33201a);--lake:#1f4f86;--go:#ffb45c;--goink:#2a1710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Rethink Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,6.2vw,76px);line-height:1;font-weight:800;letter-spacing:-.03em;max-width:11ch;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:26px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;background:var(--go);color:var(--goink);font-weight:700;text-decoration:none;flex:none}
+.btn:hover{background:#ffc884}
+.btn.alt{background:#fff;color:#2a1710}
+.btn.alt:hover{background:#ffe3cb}
+.hero{position:relative;color:#fff;min-height:min(92vh,900px);display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:22px max(5vw,16px) clamp(28px,5vw,64px);background:linear-gradient(180deg,rgb(42 16 6/.62),rgb(42 16 6/.05) 32%,rgb(42 16 6/.12) 50%,rgb(42 16 6/.82)),url(img/amberfall-sunset.jpg) 50% 42%/cover #6b3a22}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;font-weight:500}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+nav b{font-weight:800;font-size:20px;margin-right:auto}
+.hero p{font-size:clamp(18px,1.7vw,21px);max-width:44ch;margin:18px 0 26px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.lead{color:var(--soft);max-width:60ch;margin-top:14px}
+.cmp{background:var(--lake);color:#fff}
+.cmp .lead{color:#d6e6f7}
+.bar{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:end;margin:28px 0 14px}
+label{display:grid;gap:4px;font-weight:500;font-size:15px}
+select{font:700 17px "Rethink Sans",system-ui,sans-serif;min-height:46px;padding:0 12px;border-radius:8px;border:0;background:#fff;color:#2a1710;color-scheme:light}
+.times{display:flex;flex-wrap:wrap;gap:4px;background:rgb(0 0 0/.25);border-radius:10px;padding:4px}
+.times button{font:500 16px "Rethink Sans",system-ui,sans-serif;min-height:44px;padding:0 15px;border:0;border-radius:7px;background:none;color:#fff;cursor:pointer}
+.times button[aria-pressed=true]{background:#fff;color:#2a1710;font-weight:700}
+.stage{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#123255;--x:50%}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#imgB{clip-path:inset(0 0 0 var(--x))}
+.stage i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.stage i::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%232a1710' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 15l-7 7 7 7M27 15l7 7-7 7'/%3E%3C/svg%3E")}
+.stage input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.stage:has(input:focus-visible){outline:3px solid var(--go);outline-offset:3px}
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px;margin-top:40px}
+.packs img{border-radius:12px;aspect-ratio:16/9;object-fit:cover}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:16px 0 10px}
+.tag{font-weight:500;color:var(--soft)}
+.dusk{background:var(--dusk)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px)}
+ol{margin:24px 0 0;padding-left:1.3em;display:grid;gap:14px}ol li::marker{font-weight:800}
+dl{margin:24px 0 0;display:grid;gap:16px}dt{font-weight:700}dd{margin:0;color:var(--soft)}
+code{font-size:.92em;overflow-wrap:anywhere}
+footer{background:#2a1710;color:#fbeee4;padding:36px max(5vw,16px)}
+footer .in{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;font-size:15px}
+footer p{max-width:62ch}
+@media(max-width:760px){.packs,.two{grid-template-columns:minmax(0,1fr)}.packs{gap:44px}nav b{width:100%}.stage{aspect-ratio:4/3}.times{order:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<nav aria-label="Main"><b>Featherlight</b><a href="#compare">Compare</a><a href="#packs">Packs</a><a href="#install">Install</a><a href="https://github.com/Dalexen/featherlight-shaders">GitHub</a></nav>
+<div><h1>Photoreal light for Minecraft</h1>
+<p>Eight free shader packs for Iris on Minecraft 26.3. They add light, water and weather, and leave your textures alone.</p>
+<div class="row"><a class="btn" href="#packs">Choose a pack</a><a class="btn alt" href="https://github.com/Dalexen/featherlight-shaders">View on GitHub</a></div></div>
+</header>
+<main>
+<section class="band cmp" id="compare"><div class="in">
+<h2>Same place, different light</h2>
+<p class="lead">Pick two packs and drag across the picture.</p>
+<div class="bar"><label for="a">Left<select id="a"><option value="featherlight">Featherlight</option><option value="truelight">Truelight</option><option value="amberfall">Amberfall</option><option value="stillwater" selected>Stillwater</option><option value="mistwood">Mistwood</option><option value="nightglass">Nightglass</option><option value="silverscreen">Silverscreen</option><option value="stormfront">Stormfront</option></select></label>
+<div class="times" role="group" aria-label="Scene"><button data-s="day" aria-pressed="true">Day</button><button data-s="sunset" aria-pressed="false">Sunset</button><button data-s="inside" aria-pressed="false">Indoors</button><button data-s="night" aria-pressed="false">Night</button></div>
+<label for="b">Right<select id="b"><option value="featherlight">Featherlight</option><option value="truelight">Truelight</option><option value="amberfall">Amberfall</option><option value="stillwater">Stillwater</option><option value="mistwood">Mistwood</option><option value="nightglass">Nightglass</option><option value="silverscreen">Silverscreen</option><option value="stormfront" selected>Stormfront</option></select></label></div>
+<div class="stage" id="stage"><img id="imgA" src="img/stillwater-day.jpg" alt="Stillwater, day"><img id="imgB" src="img/stormfront-day.jpg" alt="Stormfront, day"><i></i><input id="x" type="range" min="0" max="100" value="50" aria-label="Divider position"></div>
+</div></section>
+<section class="band" id="packs"><div class="in">
+<h2>Meet the packs</h2>
+<p class="lead">All of them share the same effects and settings. What changes is the mood.</p>
+<div class="packs">
+<article id="featherlight">
+<img src="img/featherlight-inside.jpg" alt="A lakeside test scene lit by Featherlight" width="1600" height="900" loading="lazy">
+<div class="cap"><div><h3>Featherlight</h3><p class="tag">The balanced one</p></div><a class="btn" href="https://github.com/Dalexen/featherlight-shaders/releases/latest/download/Featherlight.zip" aria-label="Download Featherlight">Download</a></div>
+<p>Clean daylight, warm bounced light and clear reflections. The best place to start.</p></article>
+<article id="truelight">
+<img src="img/truelight-day.jpg" alt="A lakeside test scene lit by Truelight" width="1600" height="900" loading="lazy">
+<div class="cap"><div><h3>Truelight</h3><p class="tag">Like a photograph</p></div><a class="btn" href="https://github.com/Dalexen/featherlight-shaders/releases/latest/download/Truelight.zip" aria-label="Download Truelight">Download</a></div>
+<p>Natural colour from a camera-style tone curve, towering clouds and stone you can almost feel. Nothing is pushed, so it reads as a photo.</p></article>
+<article id="amberfall">
+<img src="img/amberfall-sunset.jpg" alt="A lakeside test scene lit by Amberfall" width="1600" height="900" loading="lazy">
+<div class="cap"><div><h3>Amberfall</h3><p class="tag">Golden hour, all day</p></div><a class="btn" href="https://github.com/Dalexen/featherlight-shaders/releases/latest/download/Amberfall.zip" aria-label="Download Amberfall">Download</a></div>
+<p>Low honeyed sun, long hazy distances and strong shafts of light through the trees. Sunsets take over the whole sky.</p></article>
+<article id="stillwater">
+<img src="img/stillwater-day.jpg" alt="A lakeside test scene lit by Stillwater" width="1600" height="900" loading="lazy">
+<div class="cap"><div><h3>Stillwater</h3><p class="tag">Warm shallow seas</p></div><a class="btn" href="https://github.com/Dalexen/featherlight-shaders/releases/latest/download/Stillwater.zip" aria-label="Download Stillwater">Download</a></div>
+<p>Glass-clear turquoise water, dancing caustics and a deep tropical sky. Made for beaches, reefs and boats.</p></article>
+<article id="mistwood">
+<img src="img/mistwood-sunset.jpg" alt="A lakeside test scene lit by Mistwood" width="1600" height="900" loading="lazy">
+<div class="cap"><div><h3>Mistwood</h3><p class="tag">Quiet, cold mornings</p></div><a class="btn" href="https://github.com/Dalexen/featherlight-shaders/releases/latest/download/Mistwood.zip" aria-label="Download Mistwood">Download</a></div>
+<p>Mist pools in the valleys under a pale sky, and forests fade into layers of grey and green. Calm, muted and a little lonely.</p></article>
+<article id="nightglass">
+<img src="img/nightglass-night.jpg" alt="A lakeside test scene lit by Nightglass" width="1600" height="900" loading="lazy">
+<div class="cap"><div><h3>Nightglass</h3><p class="tag">For the hours after dark</p></div><a class="btn" href="https://github.com/Dalexen/featherlight-shaders/releases/latest/download/Nightglass.zip" aria-label="Download Nightglass">Download</a></div>
+<p>Bright moonlight, a sky full of stars, slow green auroras and lamps that truly glow. Nights you will not want to sleep through.</p></article>
+<article id="silverscreen">
+<img src="img/silverscreen-sunset.jpg" alt="A lakeside test scene lit by Silverscreen" width="1600" height="900" loading="lazy">
+<div class="cap"><div><h3>Silverscreen</h3><p class="tag">Shot on film</p></div><a class="btn" href="https://github.com/Dalexen/featherlight-shaders/releases/latest/download/Silverscreen.zip" aria-label="Download Silverscreen">Download</a></div>
+<p>Teal shadows, warm highlights, fine grain, glowing highlights and a lens that focuses where you look. Every view is a frame from a movie.</p></article>
+<article id="stormfront">
+<img src="img/stormfront-day.jpg" alt="A lakeside test scene lit by Stormfront" width="1600" height="900" loading="lazy">
+<div class="cap"><div><h3>Stormfront</h3><p class="tag">Weather is coming</p></div><a class="btn" href="https://github.com/Dalexen/featherlight-shaders/releases/latest/download/Stormfront.zip" aria-label="Download Stormfront">Download</a></div>
+<p>Heavy skies, cold steel light and hard contrast, with the sun breaking through in shafts. Mountains and oceans look enormous.</p></article>
+</div></div></section>
+<section class="band dusk" id="install"><div class="in two">
+<div><h2>Install in a few minutes</h2>
+<ol><li>Install <a href="https://www.irisshaders.dev/">Iris</a> for Minecraft 26.3.</li>
+<li>Download a pack above. Keep it as a zip.</li>
+<li>In the game, open Options, Video Settings, Shader Packs, then Open Shader Pack Folder.</li>
+<li>Move the zip into that folder, select the pack and press Apply.</li>
+<li>Open Shader Pack Settings and choose a profile. Start with Medium.</li></ol></div>
+<div><h2>Good to know</h2>
+<dl><div><dt>Running slowly?</dt><dd>Choose the Low or Potato profile. They turn off the costliest effects first.</dd></div>
+<div><dt>Do they change my textures?</dt><dd>No. There are no image files in the packs, so resource packs keep working. The sky, stars and clouds are drawn by the shader.</dd></div>
+<div><dt>Is this ray tracing?</dt><dd>Not the hardware kind. Light bounces and reflections are traced across what is on screen, which is far cheaper.</dd></div>
+<div><dt>Are these game screenshots?</dt><dd>No. They are the real shaders running in a small test scene with stand-in blocks, so your world will look different. The packs have not been checked in the game yet. If something looks wrong, <a href="https://github.com/Dalexen/featherlight-shaders/issues">report it</a>.</dd></div></dl></div>
+</div></section>
+</main>
+<footer><div class="in"><p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p><p><a href="https://github.com/Dalexen/featherlight-shaders">Source code</a>, free under the MIT license</p></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),a=$('a'),b=$('b'),x=$('x'),times=[...document.querySelectorAll('.times button')];let scene='day';
+const show=()=>{for(const [img,sel] of [[$('imgA'),a],[$('imgB'),b]]){img.src=`img/${sel.value}-${scene}.jpg`;img.alt=`${sel.selectedOptions[0].text}, ${scene}`}};
+const slide=()=>$('stage').style.setProperty('--x',x.value+'%');
+a.onchange=b.onchange=show;x.oninput=slide;
+for(const t of times)t.onclick=()=>{scene=t.dataset.s;for(const o of times)o.setAttribute('aria-pressed',o===t);show()};
+show();slide();
+}
+</script>
+</body>
+</html>
