@@ -86,13 +86,8 @@ vec3 skyColor(vec3 dir) {
     return c;
 }
 
-vec3 celestialBodies(vec3 dir) {
+vec3 stars(vec3 dir) {
     vec3 c = vec3(0.0);
-#ifdef OVERWORLD
-    float clear = 1.0 - rainStrength;
-    float s = dot(dir, sunDir);
-    c += vec3(1.0, 0.72, 0.42) * smoothstep(0.99925, 0.9996, s) * 26.0 * smoothstep(-0.06, 0.02, dir.y) * clear;
-#endif
 #ifndef NETHER
     // Stars live in cells on the sky sphere; cells turn with the sun.
   #ifdef OVERWORLD

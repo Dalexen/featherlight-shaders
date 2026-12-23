@@ -63,7 +63,7 @@ void main() {
 
     if (depth >= 1.0) {
         vec3 dir = normalize(mat3(gbufferModelViewInverse) * view);
-        vec3 c = skyColor(dir) + celestialBodies(dir) + base * (1.0 - rainStrength);
+        vec3 c = skyColor(dir) + stars(dir) + base * (1.0 - rainStrength);
         c = addClouds(c, dir, cameraPosition.y, cameraPosition.xz, CLOUD_OCTAVES);
         outColor = vec4(c * (1.0 + (noise - 0.5) * 0.03), 1.0);
         return;

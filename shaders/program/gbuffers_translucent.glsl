@@ -62,9 +62,10 @@ uniform vec4 entityColor;
 #include "/lib/water.glsl"
 
 #ifdef T_TERRAIN
-/* RENDERTARGETS: 0,1 */
+/* RENDERTARGETS: 0,1,2 */
 layout(location = 0) out vec4 outColor;
 layout(location = 1) out vec4 outSurface;
+layout(location = 2) out vec4 outWater;   // the game's own water texture and biome colour
 #else
 /* RENDERTARGETS: 0 */
 layout(location = 0) out vec4 outColor;
@@ -73,8 +74,9 @@ layout(location = 0) out vec4 outColor;
 void main() {
     vec4 c = texture(gtexture, uv);
 #ifdef T_TERRAIN
+    outWater = vec4(c.rgb * tint.rgb, c.a);
     if (material == MAT_WATER) {
-        // Water is resolved entirely in composite1; just leave its surface here.
+        // Water is resolved entirely in composite1; just leave its surface and texture here.
         vec3 n = normalW;
         if (abs(n.y) > 0.5) {
             n = waterNormal(scenePos.xz + cameraPosition.xz, frameTimeCounter, length(scenePos));

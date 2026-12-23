@@ -19,6 +19,8 @@ A shader pack for Minecraft Java **26.3** with [Iris](https://modrinth.com/mod/i
 - **God rays, clouds, sunsets, stars**, and separate looks for the Nether and the End
 - Bloom, film-like tone mapping and edge smoothing
 
+**Your textures stay yours.** The pack contains no texture files and works with any normal resource pack. Blocks, items, mobs, water, sun and moon keep the game's own textures; only light and effects are added. The exceptions are the sky, stars and clouds, which are drawn by the shader.
+
 It is not hardware ray tracing. Rays are traced through what is already on screen, so things outside the view cannot appear in reflections or bounce light.
 
 ## Install

@@ -22,6 +22,7 @@ const float shadowDistance = 96.0; //[48.0 64.0 80.0 96.0 128.0 160.0 192.0]
 #define CLOUDS
 #define CLOUD_OCTAVES 4 //[2 3 4 5]
 #define CAUSTICS
+#define WATER_TEXTURE 0.75 //[0.0 0.25 0.5 0.75 1.0]
 #define WAVING_PLANTS
 #define WATER_WAVES 1.0 //[0.25 0.5 0.75 1.0 1.5 2.0]
 
@@ -50,12 +51,14 @@ const bool shadowtex0Nearest = true;
 /*
 const int colortex0Format = R11F_G11F_B10F;
 const int colortex1Format = RGBA16;
+const int colortex2Format = RGBA8;
 const int colortex3Format = RGBA8;
 const int colortex4Format = RGBA16F;
 const int colortex5Format = R11F_G11F_B10F;
 */
 const vec4 colortex0ClearColor = vec4(0.0, 0.0, 0.0, 1.0);
 const vec4 colortex1ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
+const bool colortex2Clear = false;
 const bool colortex3Clear = false;
 const bool colortex4Clear = false;
 const bool colortex5Clear = false;

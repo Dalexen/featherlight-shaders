@@ -15,6 +15,7 @@ void main() {
 in vec2 uv;
 uniform sampler2D colortex0;
 uniform sampler2D colortex1;
+uniform sampler2D colortex2;
 uniform sampler2D colortex5;
 uniform sampler2D depthtex0;
 uniform sampler2D depthtex1;
@@ -30,6 +31,7 @@ uniform float darknessFactor;
 uniform int isEyeInWater;
 
 #include "/lib/water.glsl"
+#include "/lib/lighting.glsl"
 
 /* RENDERTARGETS: 0 */
 layout(location = 0) out vec4 outColor;
@@ -131,6 +133,9 @@ void main() {
             float rd = textureLod(depthtex1, ruv, 0.0).r;
             if (rd > d0) { r = ruv; d1 = rd; }
             c = textureLod(colortex0, r, 0.0).rgb;
+            vec4 tex = texelFetch(colortex2, px, 0);
+            tex.rgb = toLinear(tex.rgb);
+            vec3 biome = tex.rgb / max(luma(tex.rgb), 0.02);
             if (isEyeInWater != 1) {
                 vec3 floorPos = toScene(toView(r, d1));
                 float thick = min(length(floorPos) - dist, 40.0);
@@ -139,7 +144,7 @@ void main() {
                 c *= 1.0 + (k - 0.35) * 0.5 * sat(thick * 0.6) * skyMask * sat(sunDir.y * 3.0) * (1.0 - rainStrength);
 #endif
                 vec3 trans = exp(-waterAbsorb * max(thick, 0.0));
-                vec3 scatter = vec3(0.012, 0.085, 0.105) * (ambientCol + lightCol * 0.28 * max(lightDir.y, 0.0)) * (0.05 + 0.95 * skyMask);
+                vec3 scatter = mix(vec3(0.012, 0.085, 0.105), 0.075 * biome, 0.5) * (ambientCol + lightCol * 0.28 * max(lightDir.y, 0.0)) * (0.05 + 0.95 * skyMask);
                 c = c * trans + scatter * (1.0 - trans);
                 f0 = 0.022;
             } else {
@@ -147,6 +152,9 @@ void main() {
                 float up = abs(dot(V, n));
                 c = mix(vec3(0.01, 0.07, 0.09) * (ambientCol + 0.02), c, smoothstep(0.60, 0.72, up));
             }
+            // the vanilla texture floats on top, lit like any other surface
+            vec3 lit = ambientCol * (0.08 + 0.92 * skyMask) + lightCol * 0.6 * max(lightDir.y, 0.0) * skyMask + blockLight(lm.x);
+            c = mix(c, tex.rgb * lit, tex.a * WATER_TEXTURE * 0.7);
         }
 #ifdef BLOCK_REFLECTIONS
         else if (mat == MAT_GLASS) f0 = 0.05;
